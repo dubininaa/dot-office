@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cdpath=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$cdpath/Дот.app/Contents/Resources/dotctl" "$@"
