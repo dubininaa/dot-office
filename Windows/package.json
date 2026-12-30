@@ -1,0 +1,19 @@
+{
+  "name": "dot-office",
+  "version": "1.11.0-beta.2",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "pack": "node pack.cjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

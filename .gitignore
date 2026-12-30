@@ -30,3 +30,7 @@ secrets*.json
 *.xcuserstate
 xcuserdata/
 .local/
+
+/Windows/node_modules/
+/Windows/out/
+/Windows/test-output/

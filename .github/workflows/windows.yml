@@ -1,0 +1,43 @@
+name: Windows desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-beta]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: Windows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --ignore-scripts
+      - run: npm test
+      - run: node node_modules/electron/install.js
+      - run: npm run pack
+      - name: Test packaged CLI and window
+        run: node tests/ui.cjs out/Dot-office
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: Windows/test-output/*.png
+      - name: Zip portable build
+        run: |
+          cd out
+          7z a -tzip -mx=5 Dot-office-Windows-x64.zip Dot-office
+          Get-FileHash Dot-office-Windows-x64.zip | Format-List
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x64
+          path: Windows/out/Dot-office-Windows-x64.zip
+          compression-level: 0
+          if-no-files-found: error

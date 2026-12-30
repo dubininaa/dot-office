@@ -1,0 +1,31 @@
+Дот · локальный офис
+  dotctl.exe project add ID --name НАЗВАНИЕ [--employee ID]
+  dotctl.exe project assign ID --employee ID
+  dotctl.exe project unassign ID --employee ID
+  dotctl.exe project context ID
+  dotctl.exe project context-set ID --source НАЗВАНИЕ --summary ТЕКСТ --decisions ТЕКСТ --next ТЕКСТ --links JSON
+  dotctl.exe project note ID --notes ТЕКСТ
+  dotctl.exe employee update ID [--name ИМЯ] [--department ОТДЕЛ] [--role ДОЛЖНОСТЬ]
+  dotctl.exe task plan ID [--priority high|normal|low] [--due YYYY-MM-DD|пусто] [--scheduled YYYY-MM-DD|пусто]
+  dotctl.exe employee add ID --name ИМЯ --department ОТДЕЛ [--role ДОЛЖНОСТЬ]
+  dotctl.exe task add ID --title ЗАДАЧА --project ID --employee ID [--status СТАТУС] [--note ТЕКСТ]
+  dotctl.exe task update ID [--status СТАТУС] [--note ТЕКСТ] [--employee ID] [--project ID] [--title ЗАДАЧА]
+  dotctl.exe task show ID
+  dotctl.exe task history ID
+  dotctl.exe checklist list TASK_ID
+  dotctl.exe checklist add ID --task TASK_ID --group ГРУППА --title ПУНКТ [--due YYYY-MM-DD] [--note ТЕКСТ]
+  dotctl.exe checklist update ID [--done true|false] [--group ГРУППА] [--title ПУНКТ] [--due YYYY-MM-DD|пусто] [--note ТЕКСТ]
+  dotctl.exe checklist archived TASK_ID
+  dotctl.exe checklist archive ID
+  dotctl.exe checklist restore ID
+  dotctl.exe university list EMPLOYEE_ID
+  dotctl.exe university show ID
+  dotctl.exe university add ID --employee ID --project ID --name НАЗВАНИЕ --program ПРОГРАММА --place ГОРОД --duration СРОК --summary ОПИСАНИЕ --funding ФИНАНСИРОВАНИЕ --deadline ДЕДЛАЙН --sources JSON
+  dotctl.exe university link ID --item CHECKLIST_ID --requirement ТЕКСТ
+  dotctl.exe report list EMPLOYEE_ID
+  dotctl.exe report show ISSUE_ID
+  dotctl.exe report save ISSUE_ID --employee ID --project ID --date YYYY-MM-DD --title НАЗВАНИЕ --summary ТЕКСТ --items JSON
+  dotctl.exe list
+  dotctl.exe ping
+Статусы: todo, doing, blocked, done. Вывод в JSON. Для ping откройте приложение.
+  dotctl.exe --json  (массив строк аргументов в UTF-8 из stdin)

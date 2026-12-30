@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Дот · Виртуальный офис</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="logo" data-go="Офис"><img src="mark.png" width="36" alt="" />Дот</button>
+      <nav></nav>
+      <button class="primary" id="create">＋ Создать</button>
+    </header>
+    <div id="banner"></div>
+    <main>
+      <section id="house">
+        <div class="controls">
+          <div id="modes"></div>
+          <div class="zoom">
+            <button title="Уменьшить" id="minus">−</button
+            ><button id="reset" title="Весь офис">100%</button
+            ><button id="plus" title="Увеличить">+</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas></canvas>
+          <div id="labels"></div>
+        </div>
+        <div class="legend">
+          <span>📅 В плане</span><span>✍️ В работе</span><span>⏸ Ожидание</span
+          ><span>✅ Готово сегодня</span><span><b>!</b> Срочный срок</span>
+        </div>
+      </section>
+      <section id="page" hidden></section>
+    </main>
+    <dialog id="detail"></dialog>
+    <dialog id="edit"></dialog>
+    <div role="alert" hidden></div>
+    <script type="module" src="ui.mjs"></script>
+  </body>
+</html>
