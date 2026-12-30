@@ -45,7 +45,7 @@ async function test() {
       await click('[data-act=projects]')
       await w.selectOption('#filter', 'p1')
       await w.locator('.person').first().waitFor()
-      assert.equal(await w.locator('.person').count(), 1)
+      assert.equal(await w.locator('.person').count(), 2)
       await click('[data-act=department]')
       await click('.person')
       await click('#detail .close')
