@@ -56,7 +56,7 @@ app
         !['task history', 'checklist archived'].includes(args[0] + ' ' + args[1])
       )
         throw Error('Проверьте команду')
-      return db.execute(args)
+      return db.transaction(() => db.command(args), false)
     })
     handle('open', async (link) => {
       const safe = new URL(url(link)).href

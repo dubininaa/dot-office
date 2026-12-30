@@ -61,11 +61,13 @@ let flags,
   busy = false,
   view,
   errTimer
+const alert = $('[role=alert]')
 function error(e) {
-  const alert = $('[role=alert]')
   ;(edit.open ? edit : detail.open ? detail : document.body).append(alert)
   alert.hidden = false
-  alert.textContent = e.message.replace(/^.*?Error: /, '')
+  alert.textContent = e.message.includes('UNIQUE constraint')
+    ? 'Этот ID уже занят.'
+    : e.message.replace(/^.*?Error: /, '')
   clearTimeout(errTimer)
   errTimer = setTimeout(() => (alert.hidden = true), 5500)
 }
@@ -634,6 +636,7 @@ function form(action, id) {
       }
     }
   }
+  alert.hidden = true
   edit.innerHTML =
     close +
     '<h2>' +

@@ -42,9 +42,22 @@ async function test() {
     try {
       await text('Пример 3D')
       await shot('office')
+      await click('[data-act=projects]')
+      await w.selectOption('#filter', 'p1')
+      await w.locator('.person').first().waitFor()
+      assert.equal(await w.locator('.person').count(), 1)
+      await click('[data-act=department]')
       await click('.person')
       await click('#detail .close')
       assert.equal((await cli('list')).employees.length, 0)
+      if (packaged) {
+        const result = require('node:child_process').execFileSync(
+          path.resolve(packaged, 'dotctl.exe'),
+          ['--json'],
+          { input: '["list"]', encoding: 'utf8', env, timeout: 10000 },
+        )
+        assert.deepEqual(JSON.parse(result).tasks, [])
+      }
       await click('[data-act=exit]')
       await text('Добавить сотрудника')
       await fill('name', 'Руководитель')

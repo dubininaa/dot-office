@@ -34,6 +34,12 @@ for (const f of [
 }
 for (const f of ['START_HERE.md', 'AGENTS.md', 'PRIVACY.md', 'GUIDE.html', 'README.md'])
   fs.copyFileSync('../' + f, path.join(dir, f))
+fs.cpSync('../docs', path.join(dir, 'docs'), {
+  recursive: true,
+  filter: (f) =>
+    fs.statSync(f).isDirectory() ||
+    ['office-demo.png', 'windows.png', 'report-demo.png'].includes(path.basename(f)),
+})
 const csc = path.join(process.env.WINDIR, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe')
 execFileSync(
   csc,
